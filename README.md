@@ -15,8 +15,6 @@
 1.  Вывести все введенные записи.
 2.  Определить количество компьютеров с объёмом оперативной памяти больше 10 Гбайт и напечатать все сведения о них.
 
----
-
 ## 1. Алгоритм
 
 1.  Задать константы: количество записей `COUNT = 3` и пороговое значение памяти `MIN_RAM = 10`.
@@ -31,102 +29,52 @@
 6.  Вывести на экран общее количество подходящих компьютеров.
 7.  Завершить выполнение программы.
 
+## Блок-схема
+
 ## 2. Реализация программы
 
-Исходный код программы (`main.c`):
+Исходный код программы: [Source.c](Source.c)
 
-```c
-#define _CRT_SECURE_NO_WARNINGS
-#include <stdio.h>
-#include <string.h>
-#include <locale.h>
-#include <stdlib.h>
+## 3. Результаты работы программы
+Пример работы программы при вводе 3 записей (включая как неподходящие, так и подходящие под условие данные):
+```
+Программа учета компьютеров
 
-#define COUNT 3
-#define MIN_RAM 10
+Ввод данных для записи 1:
+Введите название: Acer Aspire
+Введите частоту (ГГц): 2,4
+Введите объём оперативной памяти (ГБ): 8
+Наличие DVD ROM (1 - да, 0 - нет): 1
+Введите стоимость (руб): 45000
 
-struct Computer {
-    char name[50];
-    double frequency;
-    int ram;
-    int has_dvd;
-    double price;
-};
+Ввод данных для записи 2:
+Введите название: ASUS ROG
+Введите частоту (ГГц): 2,8
+Введите объём оперативной памяти (ГБ): 32
+Наличие DVD ROM (1 - да, 0 - нет): 1
+Введите стоимость (руб): 80000
 
-void print_computer(struct Computer c);
-int process_computers(struct Computer comps[], int count);
+Ввод данных для записи 3:
+Введите название: HP Pavilion
+Введите частоту (ГГц): 2,8 32 1 80000
+Введите объём оперативной памяти (ГБ): Наличие DVD ROM (1 - да, 0 - нет): Введите стоимость (руб):
+--- Компьютеры с объёмом ОЗУ более 10 ГБ ---
 
-// Вспомогательная функция для безопасного ввода числа
-double get_double() {
-    char buf[50];
-    scanf(" %49s", buf);
-    // Заменяем запятую на точку, если пользователь ввел запятую
-    for (int i = 0; buf[i] != '\0'; i++) {
-        if (buf[i] == ',') buf[i] = '.';
-    }
-    return atof(buf);
-}
+Запись 2:
+  Название: ASUS ROG
+  Частота: 2,80 ГГц
+  ОЗУ: 32 ГБ
+  DVD ROM: Да
+  Стоимость: 80000,00 руб
 
-int main() {
-    struct Computer computers[COUNT];
-    int i, found_count;
+Запись 3:
+  Название: HP Pavilion
+  Частота: 2,80 ГГц
+  ОЗУ: 32 ГБ
+  DVD ROM: Да
+  Стоимость: 80000,00 руб
 
-    setlocale(LC_ALL, "RUS");
-
-    printf("Программа учета компьютеров\n\n");
-
-    for (i = 0; i < COUNT; i++) {
-        printf("Ввод данных для записи %d:\n", i + 1);
-        
-        printf("Введите название: ");
-        scanf(" %[^\n]", computers[i].name); 
-        
-        printf("Введите частоту (ГГц): ");
-        computers[i].frequency = get_double();
-        
-        printf("Введите объём оперативной памяти (ГБ): ");
-        scanf("%d", &computers[i].ram);
-        
-        printf("Наличие DVD ROM (1 - да, 0 - нет): ");
-        scanf("%d", &computers[i].has_dvd);
-        
-        printf("Введите стоимость (руб): ");
-        computers[i].price = get_double();
-        
-        while (getchar() != '\n'); 
-        printf("\n");
-    }
-
-    found_count = process_computers(computers, COUNT);
-    printf("\nВсего компьютеров с ОЗУ > %d ГБ: %d\n", MIN_RAM, found_count);
-
-    return 0;
-}
-
-void print_computer(struct Computer c) {
-    printf("  Название: %s\n", c.name);
-    printf("  Частота: %.2lf ГГц\n", c.frequency);
-    printf("  ОЗУ: %d ГБ\n", c.ram);
-    printf("  DVD ROM: %s\n", c.has_dvd ? "Да" : "Нет");
-    printf("  Стоимость: %.2lf руб\n", c.price);
-}
-
-int process_computers(struct Computer comps[], int count) {
-    int i, found = 0;
-
-    printf("--- Компьютеры с объёмом ОЗУ более %d ГБ ---\n", MIN_RAM);
-    
-    for (i = 0; i < count; i++) {
-        if (comps[i].ram > MIN_RAM) {
-            printf("\nЗапись %d:\n", i + 1);
-            print_computer(comps[i]);
-            found++;
-        }
-    }
-
-    if (found == 0) {
-        printf("Компьютеров с ОЗУ более %d ГБ не найдено.\n", MIN_RAM);
-    }
-
-    return found;
-}
+Всего компьютеров с ОЗУ > 10 ГБ: 2
+```
+## 4. Информация о разработчике
+Носырева Элла бОТИ-261
